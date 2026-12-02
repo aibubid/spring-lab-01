@@ -13,6 +13,19 @@ spring:
     console:
       enabled: true
       path: /h2-console
+  cache:
+    cache-names: books
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m
+  task:
+    execution:
+      thread-name-prefix: async-
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 50
+    scheduling:
+      thread-name-prefix: sched-
 
 server:
   port: 8080
@@ -35,9 +48,10 @@ app:
 logging:
   level:
     kz.iitu: INFO
+    org.hibernate.SQL: debug
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,env,configprops,conditions
+        include: health,env,configprops,conditions,caches

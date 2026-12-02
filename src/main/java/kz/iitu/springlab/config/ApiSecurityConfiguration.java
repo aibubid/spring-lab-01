@@ -22,6 +22,11 @@ public class ApiSecurityConfiguration {
         http
                 .securityMatcher("/api/**")
                 .authorizeHttpRequests(auth -> auth
+                        // ---- lab 13 demo endpoints (dev only, remove before merge) ----
+                        .requestMatchers("/api/slow").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/lab13/books/**").permitAll()
+                        .requestMatchers("/api/loans/**").authenticated()
+                        // ---------------------------------------------------------------
                         .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
                         .anyRequest().hasRole("ADMIN"))
                 .httpBasic(Customizer.withDefaults())
